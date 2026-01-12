@@ -5,7 +5,8 @@ def score_analytics():
 
     import sys
     if len(sys.argv) == 1:
-        print(f"No scores provided. Usage: python3 {sys.argv[0]} <score1> <score2> ...")
+        print(f"No scores provided. Usage: python3 {sys.argv[0]}"
+              "<score1> <score2> ...")
         return
     print(f"Scores processed: {sys.argv[1:]}")
     numbers = []
@@ -14,8 +15,8 @@ def score_analytics():
             number = int(arg)
             numbers.append(number)
         except ValueError:
-                print(f"  '{arg}' -> Not a valid number ✗")
-                return
+            print(f"  '{arg}' -> Not a valid number ✗")
+            return
     print(f"Total players: {len(numbers)}")
     print(f"Total score: {sum(numbers)}")
     print(f"Average score: {sum(numbers) / len(numbers)}")
