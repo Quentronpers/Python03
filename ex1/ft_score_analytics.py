@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-def score_analytics():
+def main():
     print("=== Player Score Analytics ===")
 
     import sys
@@ -25,4 +25,5 @@ def score_analytics():
     print(f"Score range: {max(numbers) - min(numbers)}")
 
 
-score_analytics()
+if __name__ == "__main__":
+    main()

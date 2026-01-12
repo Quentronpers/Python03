@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 
-def explore_command_line():
-	print("=== Command Quest ===")
+def main():
+    print("=== Command Quest ===")
 
-	import sys
-	if len(sys.argv) == 1:
-		print("No arguments provided!")
-		print(f"Program name: {sys.argv[0]}")
-	else:
-		print(f"Program name: {sys.argv[0]}")
-		print(f"Arguments received: {len(sys.argv[1:])}")
-		for i, arg in enumerate(sys.argv[1:], 1):
-			print(f"Argument {i}: {arg}")
-	print(f"Total arguments: {len(sys.argv)}")
+    import sys
+    if len(sys.argv) == 1:
+        print("No arguments provided!")
+        print(f"Program name: {sys.argv[0]}")
+    else:
+        print(f"Program name: {sys.argv[0]}")
+        print(f"Arguments received: {len(sys.argv[1:])}")
+        for i, arg in enumerate(sys.argv[1:], 1):
+            print(f"Argument {i}: {arg}")
+    print(f"Total arguments: {len(sys.argv)}")
 
 
-
-explore_command_line()
+if __name__ == "__main__":
+    main()

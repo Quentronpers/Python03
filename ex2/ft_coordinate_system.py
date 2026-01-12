@@ -17,7 +17,7 @@ def parse_coordinates(coordinates: str):
         raise error
 
 
-def coordinate_system():
+def main():
     print("=== Game Coordinate System ===\n")
     coordinates = (10, 20, 5)
     O_point = (0, 0, 0)
@@ -49,4 +49,4 @@ def coordinate_system():
 
 
 if __name__ == "__main__":
-    coordinate_system()
+    main()
