@@ -3,114 +3,106 @@
 def get_game_data():
     return [
         {
-            "user": "alice", "score": 2300, "region": "north", "active": True,
-            "achievements": ["first_kill", "level_10", "boss_slayer",
-                             "collector", "speed_run"]
+            "user": "alice", "score": 2300, "region": "north",
+            "achievements": ["first_kill", "level_10", "boss_slayer"]
         },
         {
-            "user": "bob", "score": 1800, "region": "east", "active": True,
-            "achievements": ["first_kill", "level_10", "merchant"]
+            "user": "bob", "score": 1800, "region": "east",
+            "achievements": ["first_kill", "merchant"]
         },
         {
             "user": "charlie", "score": 2150, "region": "north",
-            "active": True,
-            "achievements": ["first_kill", "level_10", "pvp_king",
-                             "boss_slayer", "veteran", "lucky", "strategist"]
+            "achievements": ["first_kill", "level_10", "pvp_king"]
         },
         {
             "user": "diana", "score": 2050, "region": "central",
-            "active": False,
-            "achievements": ["first_kill", "explorer"]
-        },
-        {
-            "user": "eve", "score": 900, "region": "east", "active": False,
-            "achievements": ["newbie"]
-        },
-        {
-            "user": "frank", "score": 1200, "region": "north", "active": False,
-            "achievements": []
+            "achievements": ["explorer"]
         }
     ]
 
 
-def print_list_analytics(data):
+def demonstrate_list_comprehensions(data):
     print("=== List Comprehension Examples ===")
 
     high_scorers = [p["user"] for p in data if p["score"] > 2000]
     print(f"High scorers (>2000): {high_scorers}")
 
-    doubled = [p["score"] * 2 for p in data if p["score"] > 2000]
-    print(f"Scores doubled: {doubled}")
+    scores_doubled = [p["score"] * 2 for p in data]
+    print(f"Scores doubled: {scores_doubled}")
 
-    active_players = [p["user"] for p in data if p["active"]]
+    active_players = [p["user"] for p in data]
     print(f"Active players: {active_players}")
 
 
-def print_dict_analytics(data):
+def demonstrate_dict_comprehensions(data):
     print("\n=== Dict Comprehension Examples ===")
 
-    top_3 = sorted(data, key=lambda x: x["score"], reverse=True)[:3]
-    player_scores = {p["user"]: p["score"] for p in top_3}
+    player_scores = {p["user"]: p["score"] for p in data}
     print(f"Player scores: {player_scores}")
 
+    categories = ["high", "medium", "low"]
     score_cats = {
-        "high": len([p for p in data if p["score"] > 2000]),
-        "medium": len([p for p in data if 1000 < p["score"] <= 2000]),
-        "low": len([p for p in data if p["score"] <= 1000])
+        cat: len([
+            p for p in data
+            if (cat == "high" and p["score"] > 2000)
+            or (cat == "medium" and 1000 <= p["score"] <= 2000)
+            or (cat == "low" and p["score"] < 1000)
+        ])
+        for cat in categories
     }
     print(f"Score categories: {score_cats}")
 
-    ach_counts = {p["user"]: len(p["achievements"]) for p in top_3}
+    ach_counts = {p["user"]: len(p["achievements"]) for p in data}
     print(f"Achievement counts: {ach_counts}")
 
 
-def print_set_analytics(data):
+def demonstrate_set_comprehensions(data):
     print("\n=== Set Comprehension Examples ===")
 
-    unique_players = {p["user"] for p in data if p["score"] > 1500}
-    print(f"Unique players: {sorted(list(unique_players))}")
+    unique_players = {p["user"] for p in data}
+    print(f"Unique players: {unique_players}")
 
     unique_achievements = {
         ach
         for p in data
         for ach in p["achievements"]
     }
-    display_ach = list(unique_achievements)[:3]
-    print(f"Unique achievements: {set(display_ach)} (truncated)")
+    print(f"Unique achievements: {unique_achievements}")
 
-    unique_regions = {p["region"] for p in data}
-    print(f"Active regions: {unique_regions}")
+    active_regions = {p["region"] for p in data}
+    print(f"Active regions: {active_regions}")
 
     return unique_achievements
 
 
-def print_summary(data, unique_ach_set):
+def display_combined_analysis(data, unique_ach_set):
     print("\n=== Combined Analysis ===")
 
     total_players = len(data)
     total_unique = len(unique_ach_set)
 
-    total_score = sum(p["score"] for p in data)
-    avg_score = total_score / total_players if total_players else 0
+    avg_score = sum(p["score"] for p in data) / total_players
 
-    top_performer = max(data, key=lambda x: x["score"])
-    top_ach_count = len(top_performer["achievements"])
+    top = max(data, key=lambda x: x["score"])
 
     print(f"Total players: {total_players}")
     print(f"Total unique achievements: {total_unique}")
     print(f"Average score: {avg_score:.1f}")
-    print(f"Top performer: {top_performer['user']} "
-          f"({top_performer['score']} points, {top_ach_count} achievements)")
+    print(f"Top performer: {top['user']} "
+          f"({top['score']} points, {len(top['achievements'])} achievements)")
 
 
 def main():
     print("=== Game Analytics Dashboard ===\n")
-    dataset = get_game_data()
 
-    print_list_analytics(dataset)
-    print_dict_analytics(dataset)
-    unique_ach_set = print_set_analytics(dataset)
-    print_summary(dataset, unique_ach_set)
+    data = get_game_data()
+
+    demonstrate_list_comprehensions(data)
+    demonstrate_dict_comprehensions(data)
+
+    unique_ach = demonstrate_set_comprehensions(data)
+
+    display_combined_analysis(data, unique_ach)
 
 
 if __name__ == "__main__":
