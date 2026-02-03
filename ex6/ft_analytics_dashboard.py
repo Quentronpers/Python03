@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 
-def get_game_data():
+from typing import Any
+
+
+def get_game_data() -> list[dict[str, Any]]:
+    """
+    Returns a sample dataset of player information.
+
+    Returns:
+        list[dict]: A list of dictionaries, where each dict represents
+        a player.
+    """
     return [
         {
             "user": "alice", "score": 2300, "region": "north",
@@ -21,7 +31,14 @@ def get_game_data():
     ]
 
 
-def demonstrate_list_comprehensions(data):
+def demonstrate_list_comprehensions(data: list[dict[str, Any]]) -> None:
+    """
+    Demonstrates the use of List Comprehensions for filtering and
+    transforming data.
+
+    Args:
+        data: The player dataset.
+    """
     print("=== List Comprehension Examples ===")
 
     high_scorers = [p["user"] for p in data if p["score"] > 2000]
@@ -34,7 +51,13 @@ def demonstrate_list_comprehensions(data):
     print(f"Active players: {active_players}")
 
 
-def demonstrate_dict_comprehensions(data):
+def demonstrate_dict_comprehensions(data: list[dict[str, Any]]) -> None:
+    """
+    Demonstrates the use of Dict Comprehensions for creating mappings.
+
+    Args:
+        data: The player dataset.
+    """
     print("\n=== Dict Comprehension Examples ===")
 
     player_scores = {p["user"]: p["score"] for p in data}
@@ -56,7 +79,16 @@ def demonstrate_dict_comprehensions(data):
     print(f"Achievement counts: {ach_counts}")
 
 
-def demonstrate_set_comprehensions(data):
+def demonstrate_set_comprehensions(data: list[dict[str, Any]]) -> set[str]:
+    """
+    Demonstrates the use of Set Comprehensions for extracting unique values.
+
+    Args:
+        data: The player dataset.
+
+    Returns:
+        set[str]: The set of all unique achievements found.
+    """
     print("\n=== Set Comprehension Examples ===")
 
     unique_players = {p["user"] for p in data}
@@ -75,7 +107,15 @@ def demonstrate_set_comprehensions(data):
     return unique_achievements
 
 
-def display_combined_analysis(data, unique_ach_set):
+def display_combined_analysis(data: list[dict[str, Any]],
+                              unique_ach_set: set[str]) -> None:
+    """
+    Displays a final summary combining metrics from previous steps.
+
+    Args:
+        data: The player dataset.
+        unique_ach_set: The set of unique achievements.
+    """
     print("\n=== Combined Analysis ===")
 
     total_players = len(data)
@@ -92,7 +132,7 @@ def display_combined_analysis(data, unique_ach_set):
           f"({top['score']} points, {len(top['achievements'])} achievements)")
 
 
-def main():
+def main() -> None:
     print("=== Game Analytics Dashboard ===\n")
 
     data = get_game_data()

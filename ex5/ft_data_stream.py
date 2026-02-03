@@ -2,9 +2,19 @@
 
 import time
 import random
+from typing import Generator, Any
 
 
-def stream_game_events(count):
+def stream_game_events(count: int) -> Generator[dict[str, Any], None, None]:
+    """
+    Generates a stream of simulated game events.
+
+    Args:
+        count (int): The number of events to generate.
+
+    Yields:
+        dict: A dictionary representing a game event.
+    """
     names = ["Alice", "Bob", "Charlie", "Dave", "Eve", "Frank"]
     actions = ["killed monster", "found treasure", "leveled up",
                "joined guild", "crafted item"]
@@ -19,14 +29,32 @@ def stream_game_events(count):
         yield event
 
 
-def stream_fibonacci(n):
+def stream_fibonacci(n: int) -> Generator[int, None, None]:
+    """
+    Generates the first n numbers of the Fibonacci sequence.
+
+    Args:
+        n (int): The number of Fibonacci numbers to generate.
+
+    Yields:
+        int: The next number in the sequence.
+    """
     a, b = 0, 1
     for _ in range(n):
         yield a
         a, b = b, a + b
 
 
-def stream_primes(n):
+def stream_primes(n: int) -> Generator[int, None, None]:
+    """
+    Generates the first n prime numbers.
+
+    Args:
+        n (int): The number of prime numbers to generate.
+
+    Yields:
+        int: The next prime number.
+    """
     count = 0
     num = 2
     while count < n:
@@ -41,7 +69,15 @@ def stream_primes(n):
         num += 1
 
 
-def process_analytics(count):
+def process_analytics(count: int) -> None:
+    """
+    Processes a stream of game events and calculates statistics on the fly.
+
+    Demonstrates memory efficiency by not storing the events in a list.
+
+    Args:
+        count (int): Number of events to process.
+    """
     print("=== Game Data Stream Processor ===\n")
     print(f"Processing {count} game events...\n")
 
@@ -82,7 +118,8 @@ def process_analytics(count):
     print(f"Processing time: {duration:.3f} seconds")
 
 
-def demonstrate_others():
+def demonstrate_others() -> None:
+    """Demonstrates other generator examples (Fibonacci, Primes)."""
     print("\n=== Generator Demonstration ===")
 
     fibo = list(stream_fibonacci(10))
@@ -92,7 +129,7 @@ def demonstrate_others():
     print(f"Prime numbers (first 5): {', '.join(map(str, primes))}")
 
 
-def main():
+def main() -> None:
     process_analytics(1000)
 
     demonstrate_others()

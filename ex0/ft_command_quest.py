@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 
-def main():
+import sys
+
+
+def main() -> None:
+    """
+    Entry point for the Command Quest program.
+
+    Parses command-line arguments and displays them in a user-friendly format.
+    Handles the case where no arguments are provided.
+    """
     print("=== Command Quest ===")
 
-    import sys
     if len(sys.argv) == 1:
         print("No arguments provided!")
         print(f"Program name: {sys.argv[0]}")

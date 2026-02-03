@@ -1,135 +1,120 @@
-#!/usr/bin/env python3
-
-class Inventory:
-    def __init__(self, owner_name):
-        self.owner = owner_name
-        self.items = dict()
-
-    def add_item(self, name, item_type, rarity, value, quantity):
-        if name in self.items:
-            self.items[name]["quantity"] += quantity
-        else:
-            self.items[name] = {
-                "type": item_type,
-                "rarity": rarity,
-                "value": value,
-                "quantity": quantity
-            }
-
-    def get_stats(self):
-        total_items = 0
-        total_value = 0
-        categories = dict()
-
-        for details in self.items.values():
-            qty = details.get("quantity", 0)
-            val = details.get("value", 0)
-            cat = details.get("type", "unknown")
-
-            total_items += qty
-            total_value += (qty * val)
-
-            if cat not in categories:
-                categories[cat] = 0
-            categories[cat] += qty
-
-        return total_items, total_value, categories
-
-    def display(self):
-        print(f"=== {self.owner}'s Inventory ===")
-        t_items, t_val, cats = self.get_stats()
-
-        for name, details in self.items.items():
-            print(f"{name} ({details['type']}, {details['rarity']}): "
-                  f"{details['quantity']}x @ {details['value']} gold each = "
-                  f"{details['quantity'] * details['value']} gold")
-
-        print(f"\nInventory value: {t_val} gold")
-        print(f"Item count: {t_items} items")
-
-        cat_str = [f"{k}({v})" for k, v in cats.items()]
-        print(f"Categories: {', '.join(cat_str)}")
-
-    def transfer_to(self, target_inv, item_name, amount):
-        if item_name not in self.items:
-            print(f"Error: {item_name} not found in {self.owner}'s inventory.")
-            return False
-
-        if self.items[item_name]["quantity"] < amount:
-            print(f"Error: {self.owner} does not have enough {item_name}.")
-            return False
-
-        self.items[item_name]["quantity"] -= amount
-        item_data = self.items[item_name]
-
-        target_inv.add_item(
-            name=item_name,
-            item_type=item_data["type"],
-            rarity=item_data["rarity"],
-            value=item_data["value"],
-            quantity=amount
-        )
-        return True
+import sys
 
 
-class InventoryManager:
+def parse_inventory(args: list[str]) -> dict[str, int]:
+    """
+    Parses a list of command-line arguments into an inventory dictionary.
 
-    @staticmethod
-    def analyze(inventories):
-        print("=== Inventory Analytics ===")
-        max_val = -1
-        richest = ""
-        max_items = -1
-        hoarder = ""
-        rare_items = []
-        rare_keys = ["rare", "legendary"]
+    Expected format: "item_name:quantity" (e.g., "sword:1").
 
-        for inv in inventories:
-            t_items, t_val, _ = inv.get_stats()
+    Args:
+        args (list[str]): The list of arguments from sys.argv.
 
-            if t_val > max_val:
-                max_val = t_val
-                richest = inv.owner
+    Returns:
+        dict[str, int]: A dictionary mapping item names to quantities.
+    """
+    inventory: dict[str, int] = {}
 
-            if t_items > max_items:
-                max_items = t_items
-                hoarder = inv.owner
+    for arg in args:
+        try:
+            if ':' not in arg:
+                print(f"Warning: Skipping invalid format '{arg}'"
+                      "(expected name:qty)")
+                continue
 
-            for name, details in inv.items.items():
-                if details.get("rarity") in rare_keys:
-                    if name not in rare_items:
-                        rare_items.append(name)
+            name, qty_str = arg.split(':', 1)
+            quantity = int(qty_str)
 
-        print(f"Most valuable player: {richest} ({max_val} gold)")
-        print(f"Most items: {hoarder} ({max_items} items)")
-        print(f"Rarest items: {', '.join(rare_items)}")
+            current_qty = inventory.get(name, 0)
+            inventory.update({name: current_qty + quantity})
+
+        except ValueError:
+            print(f"Warning: Invalid quantity in '{arg}'")
+
+    return inventory
 
 
-def main():
-    print("=== Player Inventory System ===\n")
+def analyze_inventory(inventory: dict[str, int]) -> None:
+    """
+    Analyzes and displays inventory statistics.
 
-    alice = Inventory("Alice")
-    bob = Inventory("Bob")
+    Shows total items, unique types, abundance percentages, categories,
+    and management suggestions.
 
-    alice.add_item("sword", "weapon", "rare", 500, 1)
-    alice.add_item("potion", "consumable", "common", 50, 5)
-    alice.add_item("shield", "armor", "uncommon", 200, 1)
+    Args:
+        inventory (dict[str, int]): The inventory to analyze.
+    """
+    print("=== Inventory System Analysis ===")
 
-    bob.add_item("magic_ring", "accessory", "legendary", 0, 1)
+    total_items = sum(inventory.values())
+    unique_types = len(inventory)
 
-    alice.display()
+    print(f"Total items in inventory: {total_items}")
+    print(f"Unique item types: {unique_types}")
 
-    print("\n=== Transaction: Alice gives Bob 2 potions ===\n")
-    if alice.transfer_to(bob, "potion", 2):
-        print("Transaction successful!")
+    print("\n=== Current Inventory ===")
 
-    print("\n=== Updated Inventories ===\n")
-    print(f"{alice.owner} potions: {alice.items['potion']['quantity']}")
-    if "potion" in bob.items:
-        print(f"{bob.owner} potions: {bob.items['potion']['quantity']}")
+    sorted_items = sorted(inventory.items(), key=lambda x: x[1], reverse=True)
 
-    print("")
-    InventoryManager.analyze([alice, bob])
+    for item, qty in sorted_items:
+        percentage = (qty / total_items * 100) if total_items > 0 else 0
+        print(f"{item}: {qty} units ({percentage:.1f}%)")
+
+    print("\n=== Inventory Statistics ===")
+    if sorted_items:
+        print(f"Most abundant: {sorted_items[0][0]}"
+              f"({sorted_items[0][1]} units)")
+        print(f"Least abundant: {sorted_items[-1][0]}"
+              f"({sorted_items[-1][1]} units)")
+
+    print("\n=== Item Categories ===")
+
+    moderate = {k: v for k, v in inventory.items() if v >= 5}
+    scarce = {k: v for k, v in inventory.items() if v < 5}
+
+    if moderate:
+        print(f"Moderate: {moderate}")
+    if scarce:
+        print(f"Scarce: {scarce}")
+
+    print("\n=== Management Suggestions ===")
+    restock = [k for k, v in inventory.items() if v < 2]
+    print(f"Restock needed: {restock}")
+
+
+def demo_dict_features(inventory: dict[str, int]) -> None:
+    """
+    Demonstrates various dictionary methods required by the subject.
+
+    Shows usage of keys(), values(), items(), and 'in' operator.
+    """
+    print("\n=== Dictionary Properties Demo ===")
+    print(f"Dictionary keys: {list(inventory.keys())}")
+    print(f"Dictionary values: {list(inventory.values())}")
+
+    print("\nSample lookup")
+    test_item = "sword"
+    has_item = test_item in inventory
+    print(f"'{test_item}' in inventory: {has_item}")
+
+
+def main() -> None:
+    """
+    Entry point for the Inventory System.
+    """
+    if len(sys.argv) < 2:
+        print(f"Usage: python3 {sys.argv[0]} item1:qty item2:qty ...")
+        print("Example: python3 ft_inventory_system.py sword:1 potion:5")
+        return
+
+    inventory = parse_inventory(sys.argv[1:])
+
+    if not inventory:
+        print("No valid items provided.")
+        return
+
+    analyze_inventory(inventory)
+    demo_dict_features(inventory)
 
 
 if __name__ == "__main__":

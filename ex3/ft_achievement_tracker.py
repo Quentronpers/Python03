@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 
-def main():
+def main() -> None:
+    """
+    Demonstrates the use of Sets for tracking player achievements.
+
+    Performs set operations like union, intersection, and difference
+    to analyze common, unique, and rare achievements among players.
+    """
     alice_set = {'first_kill', 'level_10', 'treasure_hunter', 'speed_demon'}
     bob_set = {'first_kill', 'level_10', 'boss_slayer', 'collector'}
     charlie_set = {'level_10', 'treasure_hunter', 'boss_slayer',

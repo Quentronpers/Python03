@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
 
-def main():
+import sys
+
+
+def main() -> None:
+    """
+    Analyzes player scores passed as command-line arguments.
+
+    Calculates and prints statistics: total players, total score,
+    average score, high/low scores, and the score range.
+    Handles non-numeric inputs gracefully using try/except.
+    """
     print("=== Player Score Analytics ===")
 
-    import sys
     if len(sys.argv) == 1:
         print(f"No scores provided. Usage: python3 {sys.argv[0]}"
               "<score1> <score2> ...")
