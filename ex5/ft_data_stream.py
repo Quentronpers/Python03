@@ -6,8 +6,7 @@ from typing import Generator, Any
 
 
 def stream_game_events(count: int) -> Generator[dict[str, Any], None, None]:
-    """
-    Generates a stream of simulated game events.
+    """Generates a stream of simulated game events.
 
     Args:
         count (int): The number of events to generate.
@@ -30,8 +29,7 @@ def stream_game_events(count: int) -> Generator[dict[str, Any], None, None]:
 
 
 def stream_fibonacci(n: int) -> Generator[int, None, None]:
-    """
-    Generates the first n numbers of the Fibonacci sequence.
+    """Generates the first n numbers of the Fibonacci sequence.
 
     Args:
         n (int): The number of Fibonacci numbers to generate.
@@ -46,8 +44,7 @@ def stream_fibonacci(n: int) -> Generator[int, None, None]:
 
 
 def stream_primes(n: int) -> Generator[int, None, None]:
-    """
-    Generates the first n prime numbers.
+    """Generates the first n prime numbers.
 
     Args:
         n (int): The number of prime numbers to generate.
@@ -70,8 +67,7 @@ def stream_primes(n: int) -> Generator[int, None, None]:
 
 
 def process_analytics(count: int) -> None:
-    """
-    Processes a stream of game events and calculates statistics on the fly.
+    """Processes a stream of game events and calculates statistics on the fly.
 
     Demonstrates memory efficiency by not storing the events in a list.
 

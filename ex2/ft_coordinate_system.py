@@ -6,8 +6,7 @@ import sys
 
 def distance_calculator(x1: int, y1: int, z1: int,
                         x2: int, y2: int, z2: int) -> float:
-    """
-    Calculates the Euclidean distance between two 3D points.
+    """Calculates the Euclidean distance between two 3D points.
 
     Args:
         x1, y1, z1: Coordinates of the first point.
@@ -21,8 +20,7 @@ def distance_calculator(x1: int, y1: int, z1: int,
 
 
 def parse_coordinates(coordinates: str) -> tuple[int, int, int]:
-    """
-    Parses a string of coordinates "x,y,z" into a tuple of integers.
+    """Parses a string of coordinates "x,y,z" into a tuple of integers.
 
     Args:
         coordinates (str): Input string (e.g., "10,20,5").
@@ -44,8 +42,7 @@ def parse_coordinates(coordinates: str) -> tuple[int, int, int]:
 
 
 def main() -> None:
-    """
-    Main function to process coordinates from command line.
+    """Main function to process coordinates from command line.
 
     Demonstrates distance calculation, parsing error handling,
     and tuple unpacking.

@@ -4,12 +4,10 @@ import sys
 
 
 def main() -> None:
-    """
-    Entry point for the Command Quest program.
+    """Entry point for the Command Quest program.
 
     Parses command-line arguments and displays them in a user-friendly format.
-    Handles the case where no arguments are provided.
-    """
+    Handles the case where no arguments are provided."""
     print("=== Command Quest ===")
 
     if len(sys.argv) == 1:

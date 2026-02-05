@@ -4,8 +4,7 @@ from typing import Any
 
 
 def get_game_data() -> list[dict[str, Any]]:
-    """
-    Returns a sample dataset of player information.
+    """Returns a sample dataset of player information.
 
     Returns:
         list[dict]: A list of dictionaries, where each dict represents
@@ -32,8 +31,7 @@ def get_game_data() -> list[dict[str, Any]]:
 
 
 def demonstrate_list_comprehensions(data: list[dict[str, Any]]) -> None:
-    """
-    Demonstrates the use of List Comprehensions for filtering and
+    """Demonstrates the use of List Comprehensions for filtering and
     transforming data.
 
     Args:
@@ -52,8 +50,7 @@ def demonstrate_list_comprehensions(data: list[dict[str, Any]]) -> None:
 
 
 def demonstrate_dict_comprehensions(data: list[dict[str, Any]]) -> None:
-    """
-    Demonstrates the use of Dict Comprehensions for creating mappings.
+    """Demonstrates the use of Dict Comprehensions for creating mappings.
 
     Args:
         data: The player dataset.
@@ -80,8 +77,7 @@ def demonstrate_dict_comprehensions(data: list[dict[str, Any]]) -> None:
 
 
 def demonstrate_set_comprehensions(data: list[dict[str, Any]]) -> set[str]:
-    """
-    Demonstrates the use of Set Comprehensions for extracting unique values.
+    """Demonstrates the use of Set Comprehensions for extracting unique values.
 
     Args:
         data: The player dataset.
@@ -109,8 +105,7 @@ def demonstrate_set_comprehensions(data: list[dict[str, Any]]) -> set[str]:
 
 def display_combined_analysis(data: list[dict[str, Any]],
                               unique_ach_set: set[str]) -> None:
-    """
-    Displays a final summary combining metrics from previous steps.
+    """Displays a final summary combining metrics from previous steps.
 
     Args:
         data: The player dataset.

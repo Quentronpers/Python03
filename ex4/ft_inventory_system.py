@@ -2,8 +2,7 @@ import sys
 
 
 def parse_inventory(args: list[str]) -> dict[str, int]:
-    """
-    Parses a list of command-line arguments into an inventory dictionary.
+    """Parses a list of command-line arguments into an inventory dictionary.
 
     Expected format: "item_name:quantity" (e.g., "sword:1").
 
@@ -35,8 +34,7 @@ def parse_inventory(args: list[str]) -> dict[str, int]:
 
 
 def analyze_inventory(inventory: dict[str, int]) -> None:
-    """
-    Analyzes and displays inventory statistics.
+    """Analyzes and displays inventory statistics.
 
     Shows total items, unique types, abundance percentages, categories,
     and management suggestions.
@@ -83,8 +81,7 @@ def analyze_inventory(inventory: dict[str, int]) -> None:
 
 
 def demo_dict_features(inventory: dict[str, int]) -> None:
-    """
-    Demonstrates various dictionary methods required by the subject.
+    """Demonstrates various dictionary methods required by the subject.
 
     Shows usage of keys(), values(), items(), and 'in' operator.
     """
@@ -99,8 +96,7 @@ def demo_dict_features(inventory: dict[str, int]) -> None:
 
 
 def main() -> None:
-    """
-    Entry point for the Inventory System.
+    """Entry point for the Inventory System.
     """
     if len(sys.argv) < 2:
         print(f"Usage: python3 {sys.argv[0]} item1:qty item2:qty ...")

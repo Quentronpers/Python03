@@ -4,8 +4,7 @@ import sys
 
 
 def main() -> None:
-    """
-    Analyzes player scores passed as command-line arguments.
+    """Analyzes player scores passed as command-line arguments.
 
     Calculates and prints statistics: total players, total score,
     average score, high/low scores, and the score range.

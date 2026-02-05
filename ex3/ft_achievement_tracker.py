@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 
 def main() -> None:
-    """
-    Demonstrates the use of Sets for tracking player achievements.
+    """Demonstrates the use of Sets for tracking player achievements.
 
     Performs set operations like union, intersection, and difference
     to analyze common, unique, and rare achievements among players.
